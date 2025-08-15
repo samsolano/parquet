@@ -171,15 +171,25 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
 
       <SidebarMenu>
-      <SidebarMenuButton asChild className="mt-2 ml-2">
-              <a href="#">
+      <SidebarMenuButton
+        asChild
+        className="overflow-visible hover:bg-transparent active:bg-transparent data-[active=true]:bg-transparent hover:text-inherit active:text-inherit focus-visible:ring-0 transition-none"
+      >
+              <div className="flex items-end gap-2">
+                {/* Wordmark: show when expanded */}
                 <img 
-                  src="/image.png" 
-                  alt="Logo" 
-                  className="w-6 h-6 rounded-lg object-cover shadow-lg"
+                  src="/parquet.png" 
+                  alt="Parquet" 
+                  className="block w-18 h-18 object-cover dark:invert translate-y-9 translate-x-1 group-data-[collapsible=icon]:hidden"
+                />
+                {/* Monogram: show when collapsed */}
+                <img 
+                  src="/p.png" 
+                  alt="P" 
+                  className="hidden w-7 h-7 object-cover dark:invert translate-y-4 translate-x-2 group-data-[collapsible=icon]:block"
                 />
                 {/* <span>Sam Solano</span> */}
-              </a>
+              </div>
             </SidebarMenuButton>
 
             {/* <SidebarMenuItem>

@@ -499,7 +499,7 @@ export function DataTable({
             id={sortableId}
           >
             <Table>
-              <TableHeader className="bg-muted sticky top-0 z-10">
+              <TableHeader className="bg-[#f6f0e5] dark:bg-[#35352a] sticky top-0 z-10 border-b border-[#d4c8b0] dark:border-[#4a4a3a]">
                 {table.getHeaderGroups().map((headerGroup) => (
                   <TableRow key={headerGroup.id}>
                     {headerGroup.headers.map((header) => {

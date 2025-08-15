@@ -46,7 +46,7 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
+  --background: #faf8f4;
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -69,19 +69,19 @@
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
+  --sidebar: #f6f0e5;
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent: #f0e6d2;
   --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-border: #e8dcc4;
   --sidebar-ring: oklch(0.708 0 0);
 }
 
 /* neutral */
 .dark {
-  --background: oklch(0.145 0 0);
+  --background: #26261e;
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.155 0 0);
   --card-foreground: oklch(0.985 0 0);
@@ -104,7 +104,7 @@
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
+  --sidebar: #35352a;
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
   --sidebar-primary-foreground: oklch(0.985 0 0);
@@ -167,3 +167,16 @@ body {
   /* font-family: var(--font-neue-haas-bold), Arial, Helvetica, sans-serif; */
   /* font-family: var(--font-family-sans), Arial, Helvetica, sans-serif; */
 }
+
+/* Very nice colors */
+/* CSS HEX */
+/* --mine-shaft: #212020;
+--rum-swizzle: #f9f3e5;
+--zorba: #9b9790;
+--tapa: #74746c;
+--tapa: #7c746f;
+--cloudy: #b3b0ac;
+--tide: #bcb4af;
+--swirl: #d1cdc6;
+--cotton-seed: #c4bfb8;
+--bandicoot: #7d7c6c; */
