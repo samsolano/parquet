@@ -2,15 +2,21 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import localFont from "next/font/local";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const neueHaasDisplayBlack = localFont({
+  src: "../../public/fonts/NeueHaasDisplayBlack.ttf",
+  variable: "--font-neue-haas-black",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const neueHaasDisplayMedium= localFont({
+  src: "../../public/fonts/NeueHaasDisplayMediu.ttf",
+  variable: "--font-neue-haas-medium",
+});
+
+const neueHaasDisplayBold= localFont({
+  src: "../../public/fonts/NeueHaasDisplayBold.ttf",
+  variable: "--font-neue-haas-bold",
 });
 
 export const metadata: Metadata = {
@@ -25,7 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body className={`${neueHaasDisplayBlack.variable} ${neueHaasDisplayMedium.variable} ${neueHaasDisplayBold.variable} antialiased`}>
       <ThemeProvider
             attribute="class"
             defaultTheme="system"

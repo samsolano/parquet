@@ -13,6 +13,7 @@ import data from "./data.json"
 export default function Page() {
   return (
     <SidebarProvider
+      className="!bg-transparent"
       style={
         {
           "--sidebar-width": "calc(var(--spacing) * 55)",
@@ -21,7 +22,7 @@ export default function Page() {
       }
     >
       <AppSidebar variant="inset" />
-      <SidebarInset>
+      <SidebarInset className="!bg-transparent">
         <SiteHeader />
         <div className="flex flex-1 flex-col">
           <div className="@container/main flex flex-1 flex-col gap-2">

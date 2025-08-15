@@ -45,19 +45,24 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
+  /* Paper texture base color per theme */
+  --paper-bg: #f0e6d2; /* cream for light mode */
+  /* Grain controls */
+  --grain-opacity: 0.18; /* increase for stronger grain */
+  --grain-size: 256px;   /* lower for denser, higher for softer */
+  --background: transparent;
+  --foreground: #2a2a2a; /* slightly lighter than pure black for light mode text */
+  --card: transparent;
   --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
+  --popover: transparent;
   --popover-foreground: oklch(0.145 0 0);
   --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
+  --secondary: transparent;
   --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
+  --muted: transparent;
   --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
+  --accent: transparent;
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
@@ -68,8 +73,8 @@
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar: transparent;
+  --sidebar-foreground: #2a2a2a; /* match light mode text */
   --sidebar-primary: oklch(0.205 0 0);
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.97 0 0);
@@ -80,19 +85,23 @@
 
 /* neutral */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.155 0 0);
+  /* Dark mode uses very dark grey */
+  --paper-bg: #030303; /* much darker */
+  /* Slightly reduce opacity in dark to avoid over-crushing */
+  --grain-opacity: 0.16;
+  --background: transparent;
+  --foreground: #dcd5cb; /* offwhite for dark mode text */
+  --card: transparent;
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: transparent;
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
+  --secondary: transparent;
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
+  --muted: transparent;
   --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
+  --accent: transparent;
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
@@ -103,8 +112,8 @@
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar: transparent;
+  --sidebar-foreground: #e6e6e6; /* offwhite in sidebar too */
   --sidebar-primary: oklch(0.488 0.243 264.376);
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.269 0 0);
@@ -155,5 +164,118 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Option A — overlay texture that modulates bright text */
+  .grain-text {
+    position: relative;
+    color: #f7f7f7;
+    isolation: isolate;
+  }
+  .grain-text::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('/paperTexture.png');
+    background-repeat: repeat;
+    background-size: 160px 160px; /* tune */
+    mix-blend-mode: overlay; /* try soft-light or multiply */
+    opacity: .35; /* tune 0–1 */
+    pointer-events: none;
+  }
+
+  /* Option B — background-clip fill that preserves white */
+  .text-paper {
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-image:
+      linear-gradient(#fff, #fff),
+      url('/paperTexture.png');
+    background-blend-mode: normal, multiply; /* soft-light if too strong */
+    background-repeat: no-repeat, repeat;
+    background-size: auto, 140px; /* tune */
+    filter: contrast(1.15) brightness(1.02);
+  }
+  .dark .text-paper {
+    background-image:
+      linear-gradient(#f5f5f5, #f5f5f5),
+      url('/paperTexture.png');
+  }
+}
+
+html {
+  /* background-image: url('/paperTexture.png'); */
+  /* background-color: var(--paper-bg); */
+  min-height: 100vh;
+}
+
+
+body {
+  background-image: url('/paperTexture.png');
+  background-color: var(--paper-bg);
+  color: var(--foreground);
+  /* font-family: var(--font-bebas-neue), Arial, Helvetica, sans-serif; */
+  /* font-family: var(--font-neue-haas-black), Arial, Helvetica, sans-serif; */
+  font-family: var(--font-neue-haas-medium), Arial, Helvetica, sans-serif;
+  /* font-family: var(--font-neue-haas-bold), Arial, Helvetica, sans-serif; */
+  background-repeat: repeat;                  /* tile if needed */
+  background-size: var(--grain-size) var(--grain-size);
+  background-blend-mode: multiply;           /* <- key line */
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Adjustable grain overlay for extra intensity */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url('/paperTexture.png');
+  background-repeat: repeat;
+  background-size: var(--grain-size) var(--grain-size);
+  mix-blend-mode: multiply;
+  opacity: var(--grain-opacity);
+  pointer-events: none;
+  z-index: -1; /* behind content, above body background */
+}
+
+h1, p {
+  font-family: var(--font-neue-haas-medium), sans-serif;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  /* 3× the same texture + dark base */
+  background-image:
+    url('/paperTexture.png'),   /* hi-freq grain */
+    url('/paperTexture.png'),   /* mid-freq grain */
+    url('/paperTexture.png'),   /* low-freq grain */
+    linear-gradient(#555454, #555454);  /* lighter dark base */
+
+  /* different scales so patterns don’t align perfectly */
+  background-size: 70px, 110px, 180px, auto;
+  background-repeat: repeat, repeat, repeat, no-repeat;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+
+  /* punchy blends (first one does most of the “ridiculous” emphasis) */
+  background-blend-mode: color-burn, multiply, overlay, normal;
+
+  /* global boost to make fibers pop without washing out the base */
+  filter: contrast(1.35) brightness(1.06);
+}
+
+/* Fallback for mobile devices that don't support complex filters */
+@media (max-width: 768px) {
+  h1, p {
+    color: #393939 !important;
+    background-image: none !important;
+    filter: none !important;
   }
 }
