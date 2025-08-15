@@ -173,8 +173,12 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarMenu>
       <SidebarMenuButton asChild className="mt-2 ml-2">
               <a href="#">
-                <LayoutDashboard />
-                <span>Dashboard</span>
+                <img 
+                  src="/image.png" 
+                  alt="Logo" 
+                  className="w-6 h-6 rounded-lg object-cover shadow-lg"
+                />
+                {/* <span>Sam Solano</span> */}
               </a>
             </SidebarMenuButton>
 
